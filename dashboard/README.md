@@ -80,7 +80,7 @@ separate from finalized `items` / `pass_total`. Waiting rows have
 - **Never writes the intake DB.** Opens it `mode=ro` with WAL visibility. Safe to run alongside intake/supervisor.
 - Chain enrichment (block timestamps, payment coldkey signers, metagraph
   emissions) runs on a background thread against
-  `wss://archive.sub.latent.to` and caches results in
+  an archive endpoint (default OnFinality's public archive) and caches results in
   `dashboard/state/enrichment.sqlite3`. If the chain is unreachable the API
   still serves everything from the DB; times fall back to block-number
   estimates (dotted underline in the UI).
@@ -101,7 +101,7 @@ separate from finalized `items` / `pass_total`. Waiting rows have
 | `CACHEON_DASH_PORT` | `8788` |
 | `CACHEON_DASH_DB` | mission intake.sqlite3 |
 | `CACHEON_DASH_SPOOL` | `/root/cacheon-ops/remote-worker/spool` |
-| `CACHEON_DASH_NETWORK` | `wss://archive.sub.latent.to` |
+| `CACHEON_DASH_NETWORK` | `wss://bittensor-finney.api.onfinality.io/public-ws` |
 | `CACHEON_DASH_ENRICH` | `1` (set `0` to disable chain lookups) |
 | `SUBSTRATE_RUNTIME_CACHE_SIZE` | `2` for enrichment (explicit values override; set before starting Python because the chain client reads it at import time) |
 | `MALLOC_ARENA_MAX` | `2` in `run.sh`; limits glibc allocator arenas for concurrent reads, trading allocator concurrency for lower retained memory. Direct Python launches must set it before starting Python. |

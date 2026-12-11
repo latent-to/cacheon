@@ -69,7 +69,7 @@ OFFER_PATH = Path(os.environ.get(
 FOLLOW_JOURNAL = os.environ.get("CACHEON_DASH_FOLLOW_JOURNAL", "")
 
 NETWORK = os.environ.get(
-    "CACHEON_DASH_NETWORK", "wss://archive.sub.latent.to")
+    "CACHEON_DASH_NETWORK", "wss://bittensor-finney.api.onfinality.io/public-ws")
 NETUID = int(os.environ.get("CACHEON_DASH_NETUID", "14"))
 ENRICH = os.environ.get("CACHEON_DASH_ENRICH", "1") not in ("0", "false", "")
 

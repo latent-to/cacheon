@@ -30,7 +30,7 @@ PLANE = Path("/root/cacheon-ops/@SLUG@-plane")
 SOURCE = Path(args.source).resolve(strict=True)
 GLM_CONFIG = Path("/root/cacheon-ops/stage/glm-baseline-20261005/monday-config")
 VENV_PY = "/root/cacheon-ops/venv/bin/python"       # 3.12 like the arena images: a 3.10 intake rejected arena-valid source with the fee taken (2026-11-28)
-CHAIN = "wss://archive.sub.latent.to:443"           # GLM's live intake endpoint
+CHAIN = "wss://bittensor-finney.api.onfinality.io/public-ws"  # current archive; latent is retired, the OTF archive lagged ~5 h (2026-12-11)
 POD_HOST = args.pod_host
 ARENA = "@ARENA_ID@"
 assert SOURCE.is_dir() and GLM_CONFIG.is_dir()
@@ -103,7 +103,7 @@ standing.update(enable_qualification=True, enable_settlement=False, enable_weigh
                 qualification_incumbent_stack_path=str(stage / "qualification-incumbent-stack.json"),
                 qualification_incumbent_tree_digest=capture["incumbent_tree_digest"],
                 screen_dispatcher_config=str(stage / "mainnet-screen-dispatcher.json"),
-                pruning_review_root=args.pruning_review_root)
+                pruning_review_root=args.pruning_review_root, settlement_network="wss://lite.chain.opentensor.ai")
 save("standing-supervisor.json", standing)
 # The supervisor itself can only be built once the intake has written the live finalized cursor into the
 # intake store (mainnet_screen_dispatcher._read refuses an empty store), so activation starts the intake unit
